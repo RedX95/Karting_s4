@@ -2,14 +2,16 @@
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import ProductCard from '../components/ProductCard.vue'
-import { fetchKarts } from '../api'
+import { fetchKartTypes, fetchKarts } from '../api'
 
+const kartTypes = ref([])
 const featured = ref([])
 const loading = ref(true)
 
 onMounted(async () => {
   try {
-    const karts = await fetchKarts()
+    const [types, karts] = await Promise.all([fetchKartTypes(), fetchKarts()])
+    kartTypes.value = types
     featured.value = karts.slice(0, 4)
   } catch (e) {
     console.error('Failed to load data:', e)
@@ -40,6 +42,22 @@ onMounted(async () => {
             <li><strong>7–18+</strong> лет</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section__title">Типы картов</h2>
+      <p v-if="loading" class="loading">Загрузка…</p>
+      <div v-else class="cats">
+        <RouterLink
+          v-for="c in kartTypes"
+          :key="c.id"
+          :to="{ name: 'catalog', query: { cat: c.id } }"
+          class="cats__item"
+        >
+          <span class="cats__icon">{{ c.icon }}</span>
+          {{ c.name }}
+        </RouterLink>
       </div>
     </section>
 
