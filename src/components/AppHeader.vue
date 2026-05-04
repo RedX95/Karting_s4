@@ -18,6 +18,8 @@ const { totalItems } = storeToRefs(cart)
       <nav class="nav" aria-label="Основное меню">
         <RouterLink class="nav__link" to="/">Главная</RouterLink>
         <RouterLink class="nav__link" to="/catalog">Каталог</RouterLink>
+        <RouterLink class="nav__link" to="/about">О проекте</RouterLink>
+        <RouterLink class="nav__link" to="/contacts">Контакты</RouterLink>
         <RouterLink class="nav__link nav__link--admin" to="/admin">Админка</RouterLink>
       </nav>
 
